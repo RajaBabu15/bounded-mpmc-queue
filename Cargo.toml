@@ -1,0 +1,23 @@
+[package]
+name = "bounded-mpmc-queue"
+version = "0.1.0"
+edition = "2021"
+description = "Lock-free bounded MPMC queue — Vyukov ticket algorithm"
+license = "MIT OR Apache-2.0"
+keywords = ["queue", "concurrent", "lock-free", "mpmc"]
+categories = ["concurrency", "data-structures"]
+
+[dependencies]
+crossbeam-utils = "0.8"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name = "throughput"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
